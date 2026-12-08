@@ -1,4 +1,3 @@
-import copy
 import io
 import json
 import tempfile
@@ -10,8 +9,8 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from scripts.github_api import APIError, GitHubAPI, collection_query, get_public_activity
-from scripts.render_activity import coordinates
-from scripts.svg import ROOT, esc, svg, text
+from scripts.render_activity import coordinates, smooth_path
+from scripts.svg import ROOT, svg, text
 from scripts.update_profile import collect, normalize_calendar, picture, public_url, publish_batch, render_all
 from scripts.validate_assets import validate_svg, validate_tree
 
@@ -139,6 +138,17 @@ class CalendarTests(unittest.TestCase):
         self.assertGreater(ceiling, 0)
         self.assertTrue(all(y == 200 for _, y in points))
 
+    def test_smooth_curve_never_invents_peaks(self):
+        points, _ = coordinates([0, 9, 0, 2, 8, 8], 0, 0, 600, 200)
+        self.assertEqual(smooth_path(points).count(" C"), len(points) - 1)
+        for (_, y0), (_, y1) in zip(points, points[1:]):
+            for i in range(101):
+                t = i / 100
+                # The exact cubic used by the renderer has controls y0, y0, y1, y1.
+                y = (1 - t) ** 3 * y0 + 3 * (1 - t) ** 2 * t * y0 + 3 * (1 - t) * t ** 2 * y1 + t ** 3 * y1
+                self.assertGreaterEqual(y + 1e-10, min(y0, y1))
+                self.assertLessEqual(y - 1e-10, max(y0, y1))
+
     def test_current_year_does_not_absorb_previous_december(self):
         now = datetime(2027, 1, 2, 12, tzinfo=timezone.utc)
         api = Mock()
@@ -227,6 +237,31 @@ class RenderingTests(unittest.TestCase):
 
     def test_committed_tree_has_valid_xml(self):
         self.assertGreater(validate_tree(ROOT), 20)
+
+    def test_stale_showcase_is_removed_only_after_valid_batch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / ".cache").mkdir()
+            cards = root / "assets/generated"
+            cards.mkdir(parents=True)
+            old = cards / "project-0-dark.svg"
+            old.write_text("old public card")
+            with self.assertRaises(ValueError):
+                publish_batch(root, {"assets/broken.svg": "<svg"})
+            self.assertTrue(old.exists())
+            publish_batch(root, {"README.md": "No public projects"})
+            self.assertFalse(old.exists())
+
+    def test_readme_images_and_relative_links_exist(self):
+        import re
+        output = render_all(self.config, self.data)
+        for path in re.findall(r'(?:src|srcset)="([^"]+)"', output["README.md"]):
+            self.assertIn(path, output)
+        self.assertTrue((ROOT / "docs/MAINTENANCE.md").is_file())
+
+    def test_sensitive_marker_in_svg_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate_svg(svg(100, 100, text(1, 20, "ghp_" + "x" * 36), "test"))
 
 
 if __name__ == "__main__":

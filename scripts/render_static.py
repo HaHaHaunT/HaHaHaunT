@@ -1,12 +1,13 @@
-from .svg import esc, icon, image_data, rect, section_label, svg, text
+from .svg import LAYOUT, canvas_width, esc, icon, image_data, rect, section_label, svg, text
 
 
 def banner(config, theme, mobile=False, light=False):
-    width, height = (720, 440) if mobile else (1600, 440)
+    width = canvas_width(True) if mobile else LAYOUT["header_width"]
+    height = LAYOUT["header_height"]
     body = f'<defs><clipPath id="banner"><rect width="{width}" height="{height}" rx="24"/></clipPath><linearGradient id="fade"><stop stop-color="{theme["background"]}"/><stop offset=".40" stop-color="{theme["background"]}" stop-opacity=".98"/><stop offset=".76" stop-color="{theme["background"]}" stop-opacity="{.3 if light else 0}"/><stop offset="1" stop-color="{theme["background"]}" stop-opacity="0"/></linearGradient></defs>'
     body += f'<g clip-path="url(#banner)"><rect width="{width}" height="{height}" fill="{theme["background"]}"/>'
     image_width = 1320 if mobile else width
-    image_x = -490 if mobile else 0
+    image_x = -580 if mobile else 0
     body += f'<image href="{esc(image_data("assets/banner/atmosphere.jpg"))}" x="{image_x}" y="0" width="{image_width}" height="{height}" preserveAspectRatio="xMidYMid slice"/>'
     body += f'<rect width="{width}" height="{height}" fill="url(#fade)"/></g>'
     left = 37 if mobile else 76
@@ -14,8 +15,9 @@ def banner(config, theme, mobile=False, light=False):
     body += text(left + 47, 89, config["username"].upper(), 17 if mobile else 20, "accent", 500, theme, letter_spacing=3)
     body += text(left, 216 if mobile else 230, config["display_name"], 87 if mobile else 116, "text", 600, theme, letter_spacing=-5)
     if mobile:
-        body += text(left + 2, 275, "Разработка · Автоматизация", 25, "bright", 400, theme)
-        body += text(left + 2, 312, "Производительность", 25, "bright", 400, theme)
+        parts = config["subtitle"].split(" · ")
+        body += text(left + 2, 275, " · ".join(parts[:2]), 25, "bright", 400, theme)
+        body += text(left + 2, 312, " · ".join(parts[2:]), 25, "bright", 400, theme)
         body += text(left + 2, 380, config["signature"], 18, "accent", 500, theme, letter_spacing=2)
     else:
         body += text(left + 4, 292, config["subtitle"], 32, "bright", 400, theme)
@@ -25,9 +27,9 @@ def banner(config, theme, mobile=False, light=False):
 
 
 def technologies(config, theme, mobile=False):
-    width, height = (720, 476) if mobile else (1000, 320)
+    width, height = canvas_width(mobile), 476 if mobile else 320
     body = section_label(0, 30, "01", "Технологии", theme)
-    gap = 16
+    gap = LAYOUT["gap"]
     primary_width = (width - gap - 2) / 2
     primary_height = 152 if mobile else 126
     for i, tech in enumerate(config["technologies"][:2]):
@@ -44,12 +46,13 @@ def technologies(config, theme, mobile=False):
         body += rect(x, y, cell_width, 108, theme, radius=14)
         body += icon(tech["icon"], x + 19, y + 20, 25, theme["accent"])
         body += text(x + 56, y + 41, tech["name"], 23 if mobile else 22, "text", 500, theme)
-        body += text(x + 19, y + 82, tech["detail"], 22 if mobile else 18, "muted", 400, theme)
+        detail = "CI / сборки" if mobile and tech["name"] == "Actions" else tech["detail"]
+        body += text(x + 19, y + 82, detail, 22 if mobile else 18, "muted", 400, theme)
     return svg(width, height, body, "Технологии", "Rust и Python; egui, Win32, Serde, Git и GitHub Actions. Подтверждение — публичные исходники и генератор профиля.")
 
 
 def footer(theme, mobile=False):
-    width, height = (720, 108) if mobile else (1000, 94)
+    width, height = canvas_width(mobile), 108 if mobile else 94
     body = f'<defs><linearGradient id="line"><stop stop-color="{theme["border"]}" stop-opacity="0"/><stop offset=".5" stop-color="{theme["accent"]}" stop-opacity=".6"/><stop offset="1" stop-color="{theme["border"]}" stop-opacity="0"/></linearGradient></defs><path d="M0 1H{width}" stroke="url(#line)"/>'
     body += f'<g stroke="{theme["accent"]}" stroke-width="2" stroke-linecap="round"><path d="M{width / 2 - 17} 31v20m16-20v20m-16-10h16"/></g>'
     body += text(width / 2, 83, "HAUNTED — BUILT WITH PRECISION", 20 if mobile else 18, "muted", 500, theme, text_anchor="middle", letter_spacing=2.2)
@@ -57,4 +60,5 @@ def footer(theme, mobile=False):
 
 
 def divider(theme):
-    return svg(1000, 20, f'<path d="M0 10H1000" stroke="{theme["border"]}" stroke-opacity=".6"/>', "Разделитель")
+    width = canvas_width()
+    return svg(width, 20, f'<path d="M0 10H{width}" stroke="{theme["border"]}" stroke-opacity=".6"/>', "Разделитель")

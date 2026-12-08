@@ -1,8 +1,8 @@
-from .svg import esc, icon, image_data, rect, section_label, svg, text
+from .svg import canvas_width, esc, icon, image_data, rect, section_label, svg, text
 
 
 def render(project, config, theme, mobile=False):
-    width = 720 if mobile else 1000
+    width = canvas_width(mobile)
     height = 351 if mobile else 311
     body = section_label(0, 29, "03", "Проект в фокусе", theme)
     body += rect(1, 61, width - 2, height - 62, theme)

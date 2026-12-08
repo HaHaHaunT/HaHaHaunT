@@ -8,6 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 THEMES = json.loads((ROOT / "config/theme.json").read_text(encoding="utf-8"))
+LAYOUT = THEMES["layout"]
+
+
+def canvas_width(mobile=False):
+    return LAYOUT["mobile_width" if mobile else "width"]
 
 
 def esc(value):
@@ -20,7 +25,8 @@ def text(x, y, value, size=22, fill="text", weight=400, theme=None, **attrs):
     return f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{color}" {extra}>{esc(value)}</text>'
 
 
-def rect(x, y, width, height, theme, radius=18, fill="surface", stroke=True):
+def rect(x, y, width, height, theme, radius=None, fill="surface", stroke=True):
+    radius = LAYOUT["radius"] if radius is None else radius
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{theme.get(fill, fill)}" stroke="{theme["border"] if stroke else "none"}"/>'
 
 

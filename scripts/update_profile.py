@@ -82,7 +82,8 @@ def picture(path, alt):
 
 
 def readme(config, data):
-    chunks = [picture("assets/banner/header", config["display_name"] + " — " + config["subtitle"]), "", config["bio"], "", picture("assets/generated/technologies", "Технологии: Rust, Python, egui, Win32, Serde, Git, GitHub Actions"), "", picture("assets/generated/stats", "Публичные репозитории, звёзды, коммиты и contributions"), ""]
+    stack = ", ".join(technology["name"] for technology in config["technologies"])
+    chunks = [picture("assets/banner/header", config["display_name"] + " — " + config["subtitle"]), "", config["bio"], "", picture("assets/generated/technologies", "Технологии: " + stack), "", picture("assets/generated/stats", "Публичные репозитории, звёзды, коммиты и contributions"), ""]
     for i, project in enumerate(data["projects"]):
         chunks += [f'<a href="{esc(project["url"])}">\n' + picture(f"assets/generated/project-{i}", project["name"] + " — нативный редактор прицелов для Windows") + "\n</a>", ""]
         links = [f'[Исходный код]({project["url"]})']

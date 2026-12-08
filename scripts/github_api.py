@@ -4,7 +4,6 @@ import json
 import os
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -40,7 +39,7 @@ class GitHubAPI:
                 if error.code == 404 and missing_ok:
                     return None
                 retryable = error.code in (429, 500, 502, 503, 504) or (
-                    error.code == 403 and error.headers.get("X-RateLimit-Remaining") == "0"
+                    error.code == 403 and (error.headers.get("X-RateLimit-Remaining") == "0" or error.headers.get("Retry-After"))
                 )
                 if not retryable or attempt == 2:
                     raise APIError(f"GitHub API HTTP {error.code}; previous assets retained") from None
@@ -102,7 +101,7 @@ def get_public_activity(api, username, start, end):
     """
     variables = {"login": username, "from": start.isoformat(), "to": end.isoformat(), "after": None}
     body = """
-      contributionCalendar{weeks{contributionDays{date contributionCount}}}
+      contributionCalendar{weeks{contributionDays{date}}}
       totalRepositoriesWithContributedCommits
       commitContributionsByRepository(maxRepositories:100){
         repository{isPrivate}

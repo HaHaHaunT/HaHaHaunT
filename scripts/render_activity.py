@@ -1,7 +1,7 @@
 import math
 from datetime import date
 
-from .svg import rect, section_label, svg, text
+from .svg import canvas_width, rect, section_label, svg, text
 
 
 def coordinates(counts, left, top, width, height):
@@ -13,8 +13,18 @@ def coordinates(counts, left, top, width, height):
     return [(left + i * width / max(1, len(counts) - 1), top + height - v / ceiling * height) for i, v in enumerate(counts)], ceiling
 
 
+def smooth_path(points):
+    # Cubic controls share their endpoint's Y. The curve stays in the convex
+    # hull of the two measured values, with no negative values or invented peaks.
+    line = f"M{points[0][0]:.2f} {points[0][1]:.2f}"
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        delta = (x1 - x0) / 3
+        line += f" C{x0 + delta:.2f} {y0:.2f} {x1 - delta:.2f} {y1:.2f} {x1:.2f} {y1:.2f}"
+    return line
+
+
 def render(data, theme, mobile=False):
-    width = 720 if mobile else 1000
+    width = canvas_width(mobile)
     height = 566 if mobile else 464
     counts = [d["count"] for d in data["days"]]
     total, maximum = sum(counts), max(counts)
@@ -32,9 +42,8 @@ def render(data, theme, mobile=False):
         y = top + index * plot_height / 4
         body += f'<path d="M{left} {y}H{left + plot_width}" stroke="{theme["border"]}" stroke-dasharray="3 7"/>'
         body += text(left - 17, y + 6, ceiling - index * ceiling // 4, 18, "muted", 400, theme, text_anchor="end")
-    line = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in points)
+    line = smooth_path(points)
     body += f'<path d="{line} L{points[-1][0]:.2f} {bottom} L{left} {bottom}Z" fill="url(#area)"/>'
-    # Straight interpolation is honest: no overshoot, negative values or invented peaks.
     body += f'<path d="{line}" stroke="{theme["accent"]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
     for i, (x, y) in enumerate(points):
         if counts[i]:
@@ -46,7 +55,7 @@ def render(data, theme, mobile=False):
     summaries = [(str(total), "за период"), (f"{total / len(counts):.1f}".replace(".", ","), "в среднем / день"), (str(maximum), "максимум / день"), (str(sum(v > 0 for v in counts)), "активных дней")]
     for i, (value, label) in enumerate(summaries):
         if mobile:
-            x = 30 + (i % 2) * 346
+            x = 30 + (i % 2) * width / 2
             y = summary_top + (i // 2) * 65
             body += text(x, y, value, 31, "bright", 600, theme)
             body += text(x + 78, y - 2, label, 20, "muted", 400, theme)

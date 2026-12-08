@@ -1,9 +1,9 @@
-from .svg import icon, rect, section_label, svg, text
+from .svg import LAYOUT, canvas_width, icon, rect, section_label, svg, text
 
 
 def render(data, theme, mobile=False):
-    width = 720 if mobile else 1000
-    gap, pad = 16, 1
+    width = canvas_width(mobile)
+    gap, pad = LAYOUT["gap"], 1
     card_width = (width - gap - 2) / 2
     height = 492 if mobile else 410
     card_height = 169 if mobile else 146
@@ -15,6 +15,13 @@ def render(data, theme, mobile=False):
         ("git-commit-horizontal", f"Коммиты · {year}", data["year"]["commits"], "Публичные · по правилам GitHub"),
         ("activity", "Contributions · 30 дней", sum(d["count"] for d in data["days"]), "В публичных репозиториях"),
     ]
+    if mobile:
+        items = [
+            ("git-fork", "Репозитории", data["repositories"], "Публичные · включая профиль"),
+            ("star", "Звёзды", data["stars"], "Публичные проекты"),
+            ("git-commit-horizontal", f"Коммиты · {year}", data["year"]["commits"], "По правилам GitHub"),
+            ("activity", "Вклады · 30 дней", sum(d["count"] for d in data["days"]), "Публичные contributions"),
+        ]
     body = section_label(0, 29, "02", "В цифрах", theme)
     for i, (name, label, value, note) in enumerate(items):
         x = pad + (i % 2) * (card_width + gap)

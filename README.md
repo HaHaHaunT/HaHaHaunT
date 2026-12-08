@@ -11,7 +11,7 @@
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/generated/technologies-mobile-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/generated/technologies-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/generated/technologies-dark.svg">
-  <img src="assets/generated/technologies-light.svg" width="100%" alt="Технологии: Rust, Python, egui, Win32, Serde, Git, GitHub Actions">
+  <img src="assets/generated/technologies-light.svg" width="100%" alt="Технологии: Rust, Python, egui, Win32, Serde, Git, Actions">
 </picture>
 
 <picture>
