@@ -1,0 +1,13 @@
+{
+  "font": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
+  "dark": {
+    "background": "#0D1117", "surface": "#151E1A", "secondary": "#111A17",
+    "accent": "#8BBF9F", "bright": "#B9D8C1", "emerald": "#4E9674",
+    "muted_green": "#527664", "text": "#E6EDF3", "muted": "#8B949E", "border": "#293B32"
+  },
+  "light": {
+    "background": "#FAFBF8", "surface": "#F1F5F0", "secondary": "#E9F0E9",
+    "accent": "#426F55", "bright": "#244D37", "emerald": "#4E8063",
+    "muted_green": "#748D7C", "text": "#202D25", "muted": "#5F6F64", "border": "#D5E1D6"
+  }
+}

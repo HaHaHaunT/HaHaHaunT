@@ -1,0 +1,26 @@
+{
+  "username": "HaHaHaunT",
+  "display_name": "HaunTed",
+  "subtitle": "Разработка · Автоматизация · Производительность",
+  "signature": "RUST / PYTHON / BACKEND",
+  "bio": "Создаю нативные инструменты на Rust и автоматизирую рабочие процессы на Python. В фокусе — производительность, понятная архитектура и аккуратные интерфейсы.",
+  "activity_days": 30,
+  "projects": [
+    {
+      "repository": "SwiftCrosshair",
+      "description": ["Нативный редактор прицелов", "и оверлей для Windows."],
+      "tags": "Rust / egui / Win32",
+      "download_asset": "SwiftCrosshair-Setup.exe",
+      "logo": "assets/projects/swiftcrosshair.png"
+    }
+  ],
+  "technologies": [
+    {"name": "Rust", "icon": "simple/rust", "detail": "Нативные приложения", "source": "SwiftCrosshair/Cargo.toml"},
+    {"name": "Python", "icon": "simple/python", "detail": "Автоматизация", "source": "HaHaHaunT/scripts/*.py"},
+    {"name": "egui", "icon": "lucide/panels-top-left", "detail": "Интерфейсы", "source": "SwiftCrosshair/Cargo.toml → eframe"},
+    {"name": "Win32", "icon": "lucide/terminal", "detail": "Windows API", "source": "SwiftCrosshair/Cargo.toml → windows-sys"},
+    {"name": "Serde", "icon": "lucide/braces", "detail": "Сериализация", "source": "SwiftCrosshair/Cargo.toml → serde"},
+    {"name": "Git", "icon": "simple/git", "detail": "Версии", "source": "История публичных репозиториев"},
+    {"name": "Actions", "icon": "simple/githubactions", "detail": "CI / автоматизация", "source": "SwiftCrosshair/.github/workflows/ci.yml"}
+  ]
+}
