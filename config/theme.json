@@ -1,6 +1,6 @@
 {
   "font": "'Segoe UI', 'Noto Sans', Arial, sans-serif",
-  "layout": {"width": 1000, "mobile_width": 600, "header_width": 1600, "header_height": 440, "radius": 18, "gap": 16},
+  "layout": {"width": 1000, "mobile_width": 600, "mobile_breakpoint": 1012, "header_width": 1600, "header_height": 440, "radius": 18, "gap": 16},
   "dark": {
     "background": "#0D1117", "surface": "#151E1A", "secondary": "#111A17",
     "accent": "#8BBF9F", "bright": "#B9D8C1", "emerald": "#4E9674",

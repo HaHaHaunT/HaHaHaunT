@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 from scripts.github_api import APIError, GitHubAPI, collection_query, get_public_activity
 from scripts.render_activity import coordinates, smooth_path
-from scripts.svg import ROOT, svg, text
+from scripts.svg import LAYOUT, ROOT, svg, text
 from scripts.update_profile import collect, normalize_calendar, picture, public_url, publish_batch, render_all
 from scripts.validate_assets import validate_svg, validate_tree
 
@@ -198,7 +198,7 @@ class RenderingTests(unittest.TestCase):
 
     def test_picture_has_theme_mobile_and_fallback(self):
         result = picture("assets/test", 'A " B')
-        self.assertIn("max-width: 600px", result)
+        self.assertIn(f'max-width: {LAYOUT["mobile_breakpoint"]}px', result)
         self.assertIn("prefers-color-scheme: dark", result)
         self.assertIn('<img src="assets/test-light.svg"', result)
         self.assertIn("&quot;", result)

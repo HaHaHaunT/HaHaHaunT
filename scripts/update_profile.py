@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 from . import render_activity, render_projects, render_static, render_stats
 from .github_api import APIError, GitHubAPI, get_public_activity
-from .svg import ROOT, THEMES, esc
+from .svg import LAYOUT, ROOT, THEMES, esc
 from .validate_assets import FORBIDDEN, validate_svg
 
 
@@ -73,9 +73,10 @@ def collect(api, config, now):
 
 def picture(path, alt):
     # GitHub supports <picture>; mobile gets larger type, not a shrunk desktop dashboard.
+    breakpoint = LAYOUT["mobile_breakpoint"]
     return f'''<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="{path}-mobile-dark.svg">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="{path}-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark) and (max-width: {breakpoint}px)" srcset="{path}-mobile-dark.svg">
+  <source media="(max-width: {breakpoint}px) and (prefers-color-scheme: light)" srcset="{path}-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="{path}-dark.svg">
   <img src="{path}-light.svg" width="100%" alt="{esc(alt)}">
 </picture>'''
