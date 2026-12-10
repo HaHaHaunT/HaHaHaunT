@@ -39,7 +39,7 @@
   <img src="assets/generated/activity-light.svg" width="100%" alt="График публичных contributions за 30 календарных дней">
 </picture>
 
-<sub>Данные на 2026-12-09 · UTC · сегодняшний день ещё не завершён. Contributions включают коммиты, PR, issues, reviews и создание публичных репозиториев. [Как это считается](docs/MAINTENANCE.md#данные-и-приватность).</sub>
+<sub>Данные на 2026-12-10 · UTC · сегодняшний день ещё не завершён. Contributions включают коммиты, PR, issues, reviews и создание публичных репозиториев. [Как это считается](docs/MAINTENANCE.md#данные-и-приватность).</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 1012px)" srcset="assets/decorative/footer-mobile-dark.svg">
